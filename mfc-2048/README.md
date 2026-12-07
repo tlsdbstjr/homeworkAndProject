@@ -2,6 +2,30 @@
 
 4×4 보드에서 같은 숫자의 타일을 합쳐 2048을 만드는 Windows 데스크톱 과제입니다. C++로 보드의 이동·병합·회전을 구현하고, MFC 대화 상자에서 키보드와 마우스 입력, 타일 그리기, 게임 진행 알림을 처리했습니다.
 
+## Algorithm Flow
+
+```mermaid
+flowchart TD
+    Start(["보드를 비우고 2 타일 하나 배치"]) --> Paint["OnPaint에서 보드 그리기"]
+    Paint --> Win{"2048에 도달했고<br/>승리 알림이 켜져 있나?"}
+    Win -->|예| Continue{"계속 플레이할까?"}
+    Continue -->|아니오| Exit(["종료"])
+    Continue -->|예| Dismiss["승리 알림 끄기"]
+    Dismiss --> Movable
+    Win -->|아니오| Movable{"이동 가능한 방향이 있나?"}
+    Movable -->|아니오| Retry{"새 게임을 시작할까?"}
+    Retry -->|예| Start
+    Retry -->|아니오| Exit
+    Movable -->|예| Input{"플레이어 입력"}
+    Input -->|방향키 / WASD| Valid{"입력한 방향으로<br/>이동할 수 있나?"}
+    Valid -->|아니오| Input
+    Valid -->|예| Push["이동 방향 끝부터 타일 이동·병합<br/>입력 한 번에 타일당 병합 최대 한 번"]
+    Push --> Spawn["빈 칸에 2 타일 생성 시도"]
+    Spawn --> Paint
+    Input -->|좌우 드래그| Rotate["이웃 포인터를 바꿔<br/>보드 90° 회전"]
+    Rotate --> Paint
+```
+
 | 항목 | 내용 |
 | --- | --- |
 | 수업 | 객체지향프로그래밍 |
