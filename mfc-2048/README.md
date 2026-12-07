@@ -9,15 +9,15 @@
 | UI | MFC `CDialogEx`, 메시지 맵, GDI |
 | 개발 환경 | Visual Studio 2019, MSVC v142, Windows 10 SDK |
 
-## Result Preview
-
-| 컬러 모드 | 흑백 모드 |
-| --- | --- |
-| ![숫자별로 배경색을 지정한 2048 보드](./img/board-color.png) | ![같은 보드를 흰색 타일로 표시한 화면](./img/board-monochrome.png) |
-
-과제 보고서에 기록된 실행 화면입니다. `C` 키로 보드 상태를 유지하면서 타일 색상만 전환합니다.
-
 ## Design
+
+### Algorithm Flow
+
+MFC 대화 상자가 보드를 그린 뒤 키보드와 마우스 입력을 받습니다. 보고서의 MFC 흐름도는 입력을 받아 화면을 갱신하는 과정을, 게임 흐름도는 보드를 초기화하고 타일을 추가하면서 승패를 판정하는 과정을 보여줍니다.
+
+| [MFC Flowchart](./img/mfc-flowchart.jpg) | [Game Flowchart](./img/game-flowchart.jpg) |
+| --- | --- |
+| <img src="./img/mfc-flowchart.jpg" width="465" alt="MFC 초기화와 마우스·키보드 입력 처리 흐름도"> | <img src="./img/game-flowchart.jpg" width="243" alt="타일 생성과 승패 판정을 포함한 2048 게임 흐름도"> |
 
 ### MFC Message Handling
 
@@ -30,6 +30,14 @@
 `Board`는 16개 `Block`을 상하좌우 포인터로 연결합니다. `PushBlocks`는 이동 방향의 끝에 가까운 칸부터 순회합니다. 각 `Block`의 `Push`는 같은 방향의 이웃 칸을 따라 재귀적으로 값을 이동하거나 병합합니다. 병합 플래그로 한 번의 입력에서 같은 타일이 다시 합쳐지는 것을 막습니다.
 
 격자 안에서 시작한 드래그의 가로 방향에 따라 보드를 90° 회전합니다. `TurnBoard`가 왼쪽 위 기준 노드를 새 모서리로 바꾸고 각 `Block`의 이웃 포인터를 재배치하므로 타일의 숫자는 각 노드에 그대로 남습니다.
+
+## Result Preview
+
+| 컬러 모드 | 흑백 모드 |
+| --- | --- |
+| ![숫자별로 배경색을 지정한 2048 보드](./img/board-color.png) | ![같은 보드를 흰색 타일로 표시한 화면](./img/board-monochrome.png) |
+
+과제 보고서에 기록된 실행 화면입니다. `C` 키로 보드 상태를 유지하면서 타일 색상만 전환합니다.
 
 ## Build and Run
 
