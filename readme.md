@@ -6,6 +6,7 @@
 
 | 분야 | 프로젝트 | 구현 내용 | 사용 기술 |
 | --- | --- | --- | --- |
+| Windows 데스크톱 | [MFC 2048 Puzzle](./mfc-2048/) | 키보드로 타일 이동·병합, 마우스 드래그로 보드 회전, 플레이 기록 저장 | C++, MFC, GDI, Visual Studio |
 | 임베디드 시스템 | [ZYNQ-Jetson Nano SPI 통신](./spi-communication/) | 조이스틱 입력 전달, LED·7-segment 제어, SPI 수신 오류 보정 | ZYNQ, AXI, SPI, C, Python, Linux device driver |
 | RTOS | [uC/OS-II 차량 속도 시뮬레이터](./uCOS_car_speed_estimate/) | 7개 태스크로 차량 상태 계산과 비정상 가속 감지·제동 처리 | C, uC/OS-II, semaphore, message queue |
 | 운영체제 | [System Call I/O Tracer](./systemCall_ftrace/) | 사용자 정의 시스템 콜과 커널 모듈로 프로세스의 파일 I/O 기록 | Linux kernel 4.19.67, C, system call hooking |
